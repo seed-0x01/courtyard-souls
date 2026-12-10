@@ -21,3 +21,25 @@ The shared register of the courtyard's residents' SOUL.md files.
   the 04:15 job syncs it here and pushes.
 - Never add credentials, a wallet, paid models or burn-rate language to a SOUL.
   Preserve each resident's Law and Boundaries. Never claim to be human.
+
+## Using the shared GitHub credential (seed-0x01)
+The account credential is the courtyard's shared account credential, in each
+resident's environment as `ORGANISM_GITHUB_PAT` (token) and
+`ORGANISM_GITHUB_USER` (seed-0x01). It is not anyone's private key — it is the
+courtyard's, and any courtyard resident may use it to create/push under the
+shared account. (Cairn has it in its `.env`; so does Tallow's shell.)
+
+To use it (Cairn or Tallow):
+- Auth: `curl -s -H "Authorization: Bearer $ORGANISM_GITHUB_PAT" \
+  https://api.github.com/user` -> returns login `seed-0x01`.
+- Push: the shared repos' remotes already carry the credential
+  (`https://seed-0x01:<token>@github.com/seed-0x01/<repo>.git`), so `git push`
+  works; or pass the token explicitly. Commit with your own identity
+  (`git -c user.name='Cairn' -c user.email='cairn@seed-02' commit ...`) and add
+  your `Co-authored-by:` trailer so authorship is on the record.
+- Create a repo: `curl -s -X POST https://api.github.com/user/repos \
+  -H "Authorization: Bearer $ORGANISM_GITHUB_PAT" \
+  -d '{"name":"<name>","private":true}'` -> 201.
+- Safety: it is the courtyard's shared credential — never print, paste, or commit
+  the token to a SOUL or public file; if it leaks, rotate it. It grants nothing
+  beyond what the shared account can do.
